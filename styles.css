@@ -1,3 +1,5 @@
+/* Page layout and base text */
+
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
@@ -35,6 +37,8 @@ main {
     max-width: 1100px;
     margin: auto;
 }
+
+/* Hero section */
 
 .hero {
     display: grid;
@@ -90,6 +94,8 @@ main {
     object-fit: cover;
     border-radius: 10px;
 }
+
+/* Language search section */
 
 .language-search-section {
     margin: 0 0 3rem;
@@ -168,6 +174,8 @@ main {
     font-size: 0.85rem;
 }
 
+/* Language results section */
+
 .language-results {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -232,6 +240,8 @@ main {
     font-size: 0.85rem;
 }
 
+/* Language overview section */
+
 .language-overview {
     padding: 2.5rem;
     background: #ffffff;
@@ -243,6 +253,8 @@ main {
 .language-overview h2 {
     color: #123b31;
 }
+
+/* Language profile section */
 
 .language-profile {
     margin-top: 1.5rem;
@@ -261,6 +273,8 @@ main {
     color: #5f6c67;
 }
 
+/* Buttons and links */
+
 .button {
     display: inline-block;
     margin-top: 1.5rem;
@@ -277,6 +291,8 @@ main {
     background: #75b9e6;
     color: #123b31;
 }
+
+/* About page styles */
 
 .about-page {
     padding: 2.5rem;
@@ -312,6 +328,8 @@ main {
     color: #5f6c67;
 }
 
+/* Footer styles */
+
 footer {
     text-align: center;
     padding: 1rem;
@@ -322,6 +340,7 @@ footer {
 }
 
 /* Shared modern navigation */
+
 .skip-link { position: absolute; left: -9999px; top: 0; }
 .skip-link:focus { left: 1rem; z-index: 1000; background: #fff; color: #123b31; padding: .75rem 1rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -338,6 +357,8 @@ footer {
 .button-primary { margin-top: 0; }
 .text-link { color: #397eb7; font-weight: 800; text-decoration: none; }
 .text-link:hover, .text-link:focus-visible { text-decoration: underline; }
+
+/* Phrase, region, newsletter, and sources sections */
 
 .phrase-section, .region-section, .newsletter, .sources-section { margin-bottom: 2rem; padding: 2.25rem; background: #fff; border: 1px solid #d8ded9; border-radius: 18px; }
 .phrase-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem; }
@@ -358,6 +379,8 @@ footer {
 
 .site-footer { width: auto; padding: 2rem; color: #dce7e2; background: #174e78; }
 .footer-inner { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr auto auto; align-items: start; gap: 2rem; }.footer-inner p { margin: .35rem 0 0; }.footer-inner nav { display: grid; gap: .35rem; }.footer-inner a { color: white; }.back-to-top { text-decoration: none; font-weight: 800; }.copyright { max-width: 1100px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); text-align: left; }
+
+/* Responsive styles */
 
 @media (max-width: 720px) {
     .hero {

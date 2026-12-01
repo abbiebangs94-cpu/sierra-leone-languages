@@ -1,4 +1,6 @@
+// Stores the vocabulary for all three languages.
 const languageData = {
+    // Krio words and their English meanings.
     Krio: [
         { word: "Salone", translation: "Sierra Leone" },
         { word: "Kushɛ/Adu", translation: "Hello / hi" },
@@ -10,7 +12,7 @@ const languageData = {
         { word: "Wɔwɔ", translation: "Ugly" },
         { word: "Yu", translation: "You" },
         { word: "Plaba", translation: "Conflict" },
-        { word: "Sɔri/Ɔsh", translation: "Sorry" }, 
+        { word: "Sɔri/Ɔsh", translation: "Sorry" },
         { word: "Tɔk", translation: "Talk" },
         { word: "Fɔgɛt", translation: "Forget" },
         { word: "Ansa", translation: "Answer" },
@@ -47,11 +49,15 @@ const languageData = {
         { word: "Dai", translation: "Dead" },
         { word: "Tata", translation: "Bye" }
     ],
+
+    // Limba words, meanings, and an optional explanation.
     Limba: [
         { word: "hallo", translation: "hello", meaning: "A greeting used to say hello." },
         { word: "mami", translation: "friend", meaning: "A person you know and trust." },
         { word: "mala", translation: "thank you", meaning: "An expression of gratitude." }
     ],
+
+    // Temne words and their English meanings.
     Temne: [
         { word: "rəyaŋ", translation: "Afternoon" },
         { word: "mʌber", translation: "Alcohol" },
@@ -169,42 +175,60 @@ const languageData = {
     ]
 };
 
+// Find the search, language, voice, and result elements in the page.
 const searchInput = document.querySelector("#language-search");
 const languageSelect = document.querySelector("#language-select");
 const pronunciationVoiceSelect = document.querySelector("#pronunciation-voice");
 const pronunciationStatus = document.querySelector("#pronunciation-status");
 const resultsContainer = document.querySelector("#language-results");
+
+// Match each language to a browser speech language.
 const languageCodes = {
     Krio: "en-US",
     Limba: "lm",
     Temne: "to"
 };
+
+// List African English voices that we prefer.
 const africanEnglishLocales = ["en-SL", "en-GH", "en-NG", "en-LR", "en-GM", "en-ZA", "en-KE", "en-UG"];
 
+// Filter and show matching vocabulary.
 function renderLanguages() {
+    // Stop if the search elements are not on this page.
     if (!searchInput || !languageSelect || !resultsContainer) return;
 
+    // Clean and lowercase the user's search.
     const query = searchInput.value.trim().toLowerCase();
     const selectedLanguage = languageSelect.value;
-    const entries = selectedLanguage === "all"
-        ? Object.entries(languageData).flatMap(([language, values]) => values.map((entry) => ({ ...entry, language })))
-        : languageData[selectedLanguage].map((entry) => ({ ...entry, language: selectedLanguage }));
 
+    // Use all languages or only the selected language.
+    const entries = selectedLanguage === "all"
+        ? Object.entries(languageData).flatMap(([language, values]) =>
+            values.map((entry) => ({ ...entry, language }))
+        )
+        : languageData[selectedLanguage].map((entry) =>
+            ({ ...entry, language: selectedLanguage })
+        );
+
+    // Ask the user to enter a search.
     if (!query) {
         resultsContainer.innerHTML = '<p class="empty-results">Enter a word or meaning to see matching vocabulary.</p>';
         return;
     }
 
+    // Find entries that contain the search text.
     const matchedEntries = entries.filter((entry) =>
         [entry.word, entry.translation, entry.meaning || ""]
             .some((text) => text.toLowerCase().includes(query))
     );
 
+    // Show a message if nothing matches.
     if (!matchedEntries.length) {
         resultsContainer.innerHTML = '<p class="empty-results">No matching sample words were found.</p>';
         return;
     }
 
+    // Create one card for every matching word.
     resultsContainer.innerHTML = matchedEntries.map((entry) => `
         <article class="result-card">
             <div>
@@ -217,31 +241,51 @@ function renderLanguages() {
         </article>
     `).join("");
 
+    // Make each Listen button speak its own word.
     resultsContainer.querySelectorAll(".listen-button").forEach((button) => {
-        button.addEventListener("click", () => playPronunciation(button.dataset.word, button.dataset.language));
+        button.addEventListener("click", () =>
+            playPronunciation(button.dataset.word, button.dataset.language)
+        );
     });
 }
 
+// Speak a word using the browser's speech tool.
 function playPronunciation(word, language) {
+    // Stop if speech is not supported.
     if (!("speechSynthesis" in window)) {
         pronunciationStatus.textContent = "Speech playback is not supported by this browser.";
         return;
     }
 
+    // Get the voices available on the device.
     const voices = window.speechSynthesis.getVoices();
     let voice;
+
+    // Try to find an African English voice.
     if (pronunciationVoiceSelect.value === "african") {
         voice = africanEnglishLocales
-            .map((locale) => voices.find((candidate) => candidate.lang.toLowerCase() === locale.toLowerCase()))
+            .map((locale) => voices.find((candidate) =>
+                candidate.lang.toLowerCase() === locale.toLowerCase()
+            ))
             .find(Boolean);
     } else {
+        // Try to find a voice for the selected language.
         const preferredLocale = languageCodes[language] || "en-US";
-        voice = voices.find((candidate) => candidate.lang.toLowerCase().startsWith(preferredLocale.toLowerCase()));
+        voice = voices.find((candidate) =>
+            candidate.lang.toLowerCase().startsWith(preferredLocale.toLowerCase())
+        );
     }
 
+    // Stop any speech that is already playing.
     window.speechSynthesis.cancel();
+
+    // Create the word that should be spoken.
     const pronunciation = new SpeechSynthesisUtterance(word);
+
+    // Choose a matching voice or use a fallback language.
     pronunciation.lang = voice?.lang || languageCodes[language] || "en-US";
+
+    // Tell the user which voice is being used.
     if (voice) {
         pronunciation.voice = voice;
         pronunciationStatus.textContent = `Playing with ${voice.name} (${voice.lang}).`;
@@ -250,11 +294,16 @@ function playPronunciation(word, language) {
     } else {
         pronunciationStatus.textContent = "Playing with the device's default voice.";
     }
+
+    // Slow the speech slightly and keep the pitch normal.
     pronunciation.rate = 0.85;
     pronunciation.pitch = 1;
+
+    // Play the pronunciation.
     window.speechSynthesis.speak(pronunciation);
 }
 
+// Update the voice explanation when the dropdown changes.
 if (pronunciationVoiceSelect && pronunciationStatus) {
     pronunciationVoiceSelect.addEventListener("change", () => {
         pronunciationStatus.textContent = pronunciationVoiceSelect.value === "african"
@@ -263,12 +312,18 @@ if (pronunciationVoiceSelect && pronunciationStatus) {
     });
 }
 
+// Run the search again whenever text or language changes.
 if (searchInput) searchInput.addEventListener("input", renderLanguages);
 if (languageSelect) languageSelect.addEventListener("change", renderLanguages);
+
+// Show the starting message when the page loads.
 renderLanguages();
 
+// Find the mobile menu button and navigation.
 const menuButton = document.querySelector(".menu-button");
 const mainNavigation = document.querySelector("#main-navigation");
+
+// Open or close the mobile menu.
 if (menuButton && mainNavigation) {
     menuButton.addEventListener("click", () => {
         const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -277,11 +332,15 @@ if (menuButton && mainNavigation) {
     });
 }
 
+// Find the newsletter form and status message.
 const newsletterForm = document.querySelector("#newsletter-form");
 const newsletterStatus = document.querySelector("#newsletter-status");
+
+// Show a thank-you message after submitting an email.
 if (newsletterForm && newsletterStatus) {
     newsletterForm.addEventListener("submit", (event) => {
         event.preventDefault();
+
         const emailInput = document.querySelector("#newsletter-email");
         newsletterStatus.textContent = `Thanks — updates will be sent to ${emailInput.value}.`;
         newsletterForm.reset();
