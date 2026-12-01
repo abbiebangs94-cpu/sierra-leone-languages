@@ -1,48 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Explore Krio, Limba, and Temne language profiles and cultural context.">
 	<title>Languages | Sierra Leone Languages</title>
 	<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-	<header>
-		<h1>Preserving Sierra Leonean Languages</h1>
-		<nav aria-label="Main navigation">
-			<ul>
-				<li><a href="index.html">Home</a></li>
-				<li><a href="languages.html">Languages</a></li>
-				<li><a href="about.html">About</a></li>
-			</ul>
-		</nav>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="index.html" aria-label="Sierra Leone Languages home">
+				<img class="brand-mark" src="image/sierra-leone-flag.svg" alt="Flag of Sierra Leone">
+				<span>Preserving Sierra Leonean Languages</span>
+			</a>
+			<button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+			<nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a class="active" href="languages.html" aria-current="page">Languages</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</div>
 	</header>
-
-	<main>
+	<main id="main-content">
 		<section class="language-overview" aria-labelledby="language-overview-title">
 			<p class="eyebrow">Language overview</p>
 			<h2 id="language-overview-title">Explore Sierra Leonean languages</h2>
 			<p>This page introduces the featured languages and connects them to the searchable word examples on the homepage.</p>
 
 			<article class="language-profile">
-				<h3>Krio</h3>
-				<p>Krio is an English-based creole and a widely used language in Sierra Leone. It connects communities through shared everyday expressions.</p>
+				<div class="profile-heading"><h3>Krio</h3><span>Creole</span></div>
+				<p>Krio is an English-based creole used widely in everyday life, media, trade, and communication across Sierra Leone.</p>
+				<ul class="profile-facts"><li><strong>Regions:</strong> Nationwide</li><li><strong>Role:</strong> Lingua franca</li><li><strong>Writing:</strong> Latin alphabet</li></ul>
+				<p class="culture-note">Krio reflects Sierra Leone's history and the continuing exchange of words and ideas between communities.</p>
 			</article>
 
 			<article class="language-profile">
-				<h3>Limba</h3>
-				<p>Limba is one of the oldest indigenous languages of Sierra Leone and is primarily associated with the northern region.</p>
+				<div class="profile-heading"><h3>Limba</h3><span>Indigenous</span></div>
+				<p>Limba is associated primarily with northern Sierra Leone and includes distinct varieties used by local communities.</p>
+				<ul class="profile-facts"><li><strong>Regions:</strong> Northern Sierra Leone</li><li><strong>Role:</strong> Community language</li><li><strong>Writing:</strong> Latin alphabet</li></ul>
+				<p class="culture-note">Preserving local forms helps sustain family histories, oral traditions, songs, and place-based knowledge.</p>
 			</article>
 
 			<article class="language-profile">
-				<h3>Temne</h3>
-				<p>Temne is a major language widely spoken across the Northern Province and the Western Area.</p>
+				<div class="profile-heading"><h3>Temne</h3><span>Indigenous</span></div>
+				<p>Temne is spoken across the Northern Province and parts of the Western Area, including areas around Freetown.</p>
+				<ul class="profile-facts"><li><strong>Regions:</strong> North and Western Area</li><li><strong>Role:</strong> Community and regional language</li><li><strong>Writing:</strong> Latin alphabet</li></ul>
+				<p class="culture-note">Temne language use carries social customs, storytelling, music, and a strong sense of regional identity.</p>
 			</article>
 		</section>
 
 		<a class="button" href="index.html">Return to the language search</a>
 	</main>
 
-	<footer>
-		<p>&copy; 2026 Semester Project</p>
+	<footer class="site-footer">
+		<div class="footer-inner"><div><strong>Sierra Leone Languages</strong><p>A student project for learning and cultural appreciation.</p></div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="languages.html">Languages</a><a href="about.html">About</a></nav><a class="back-to-top" href="#main-content">Back to top ↑</a></div>
+		<p class="copyright">&copy; 2026 Sierra Leone Languages Project</p>
 	</footer>
+	<script src="app.js"></script>
 </body>
 </html>

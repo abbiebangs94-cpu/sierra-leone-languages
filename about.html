@@ -1,22 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Learn about the Sierra Leone Languages preservation project and its goals.">
 	<title>About | Sierra Leone Languages</title>
 	<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-	<header>
-		<h1>Preserving Sierra Leonean Languages</h1>
-		<nav aria-label="Main navigation">
-			<ul>
-				<li><a href="index.html">Home</a></li>
-				<li><a href="languages.html">Languages</a></li>
-				<li><a href="about.html">About</a></li>
-			</ul>
-		</nav>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="index.html" aria-label="Sierra Leone Languages home">
+				<img class="brand-mark" src="image/sierra-leone-flag.svg" alt="Flag of Sierra Leone">
+				<span>Preserving Sierra Leonean Languages</span>
+			</a>
+			<button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation">
+				<span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
+			</button>
+			<nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="languages.html">Languages</a></li>
+					<li><a class="active" href="about.html" aria-current="page">About</a></li>
+				</ul>
+			</nav>
+		</div>
 	</header>
-
-	<main>
+	<main id="main-content">
 		<section class="about-page" aria-labelledby="about-page-title">
 			<p class="eyebrow">About the project</p>
 			<h2 id="about-page-title">A starting point for learning Sierra Leonean languages</h2>
@@ -29,7 +40,15 @@
 				</article>
 				<article>
 					<h3>Audience</h3>
-					<p>Support learners, families, and students who want to explore Sierra Leonean languages.</p>
+					<p>Support learners, families, students, educators, Tourists, and language communities.</p>
+				</article>
+				<article>
+					<h3>Preservation</h3>
+					<p>Present languages respectfully while encouraging continued use in homes and communities.</p>
+				</article>
+				<article>
+					<h3>Accuracy</h3>
+					<p>Verify translations, spellings, regional usage, and pronunciation with trusted speakers and sources.</p>
 				</article>
 			</div>
 
@@ -37,8 +56,21 @@
 		</section>
 	</main>
 
-	<footer>
-		<p>&copy; 2026 Semester Project</p>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<div>
+				<strong>Sierra Leone Languages</strong>
+				<p>A student project for learning and cultural appreciation.</p>
+			</div>
+			<nav aria-label="Footer navigation">
+				<a href="index.html">Home</a>
+				<a href="languages.html">Languages</a>
+				<a href="about.html">About</a>
+			</nav>
+			<a class="back-to-top" href="#main-content">Back to top ↑</a>
+		</div>
+		<p class="copyright">&copy; 2026 Sierra Leone Languages Project</p>
 	</footer>
+	<script src="app.js"></script>
 </body>
 </html>

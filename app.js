@@ -53,9 +53,119 @@ const languageData = {
         { word: "mala", translation: "thank you", meaning: "An expression of gratitude." }
     ],
     Temne: [
-        { word: "nanu", translation: "hello", meaning: "A greeting used to say hello." },
-        { word: "dimo", translation: "friend", meaning: "A person you know and trust." },
-        { word: "kuru", translation: "thank you", meaning: "An expression of gratitude." }
+        { word: "rəyaŋ", translation: "Afternoon" },
+        { word: "mʌber", translation: "Alcohol" },
+        { word: "ʌŋ ba", translation: "Bar / Pub" },
+        { word: "fɔf mɔlɔ", translation: "Bargain" },
+        { word: "ʌ kek", translation: "Beard" },
+        { word: "yɔ kəthɛgbɛ", translation: "Be careful" },
+        { word: "kʌ fənt", translation: "Bed" },
+        { word: "kʌ biskit", translation: "Biscuit / Cookies" },
+        { word: "fith", translation: "Blind" },
+        { word: "ɔ polis", translation: "Bobby / Cop" },
+        { word: "ʌŋ bɔnɛt", translation: "Bonnet / Hood" },
+        { word: "wath runi / wanth uruni", translation: "Boy" },
+        { word: "yathri", translation: "Rubbish" },
+        { word: "mʌ ru", translation: "Braids" },
+        { word: "kʌ bo", translation: "Bread" },
+        { word: "ʌŋ bɔs / podapoda", translation: "Bus" },
+        { word: "kʌ swit", translation: "Candy / Sweet" },
+        { word: "ʌŋ lɔri", translation: "Car" },
+        { word: "ɔ wath", translation: "Child" },
+        { word: "ʌŋ runt", translation: "Diarrhea / Dysentery" },
+        { word: "ʌŋ tɔntebul", translation: "Roundabout" },
+        { word: "kʌ gbara", translation: "Coconut" },
+        { word: "ʌŋ yɔnksɔn", translation: "Cross Roads / Junction" },
+        { word: "kʌ dare", translation: "Door" },
+        { word: "kʌ tis", translation: "Drunk" },
+        { word: "ʌŋ muru", translation: "Dust bin / Trash can" },
+        { word: "ʌŋ ləns", translation: "Ear" },
+        { word: "beki", translation: "Enough" },
+        { word: "kʌbʌri mi", translation: "Excuse me" },
+        { word: "kʌ poŋ", translation: "Finish" },
+        { word: "ɛ afbak", translation: "Flip flops / Slippers" },
+        { word: "da rədi", translation: "Food" },
+        { word: "ɔ yathki", translation: "Friend" },
+        { word: "ʌŋ pɛntrol", translation: "Gas / Petrol" },
+        { word: "gberke", translation: "Out in the open" },
+        { word: "gbakanda", translation: "Determined" },
+        { word: "wath bɛra", translation: "Girl" },
+        { word: "ɔwa", translation: "Good bye" },
+        { word: "ʌŋ kolpɔt", translation: "Grill" },
+        { word: "ɔ bɔnɛ (mi)", translation: "Happy" },
+        { word: "ʌŋ gbasa", translation: "Head tie / Head band" },
+        { word: "sɛkɛ", translation: "Hello" },
+        { word: "mar mi / der nu", translation: "Help me" },
+        { word: "ʌŋ seth", translation: "House" },
+        { word: "to pɛ mu-a ?", translation: "How are you?" },
+        { word: "to mɛ ?", translation: "How do I?" },
+        { word: "mɔlɔ-a ?", translation: "How much does it cost?" },
+        { word: "mɔlc təren əŋ ba-a ?", translation: "How old are you?" },
+        { word: "bʌsər", translation: "Hurry up" },
+        { word: "min yenki", translation: "I am fine" },
+        { word: "min nʌmrʌ", translation: "I am full" },
+        { word: "I kɔnɛ ro seth", translation: "I am going home" },
+        { word: "I ti / tə kɔ ro XYZ", translation: "I am going to XYZ" },
+        { word: "I yi rə roŋ", translation: "I am on my way" },
+        { word: "I nɛmthɛnɛ", translation: "I am sorry" },
+        { word: "minɛ yi XYZ", translation: "I am XYZ / My name is XYZ" },
+        { word: "I bayɛ", translation: "I don’t have" },
+        { word: "I tʌrʌ", translation: "I know" },
+        { word: "I yema kɔ ro XYZ", translation: "I’d like to go to XYZ" },
+        { word: "I tə kʌl der", translation: "I’ll be back" },
+        { word: "tey mi / gbɛpɛ mi", translation: "Leave me alone" },
+        { word: "wanduni", translation: "Man" },
+        { word: "ro yɔpɔwa", translation: "Market" },
+        { word: "ʌ lɔkɔ lɔm", translation: "Maybe" },
+        { word: "ʌŋ tɔl", translation: "Medication" },
+        { word: "ʌŋ kala", translation: "Money" },
+        { word: "ʌŋ mis", translation: "Mosquito" },
+        { word: "kʌ səŋ", translation: "Mouth" },
+        { word: "ɔwe sə fʌtʌnɛ-e", translation: "Neighbour" },
+        { word: "rʌ fɔy", translation: "Night" },
+        { word: "kʌ yaba", translation: "Onions" },
+        { word: "ʌŋ lemre", translation: "Orange fruit" },
+        { word: "ro kaŋ", translation: "Outsider" },
+        { word: "mʌ kʌntər", translation: "Peanut" },
+        { word: "mari", translation: "Please" },
+        { word: "gbʌthi", translation: "Plenty" },
+        { word: "mɔnɛ", translation: "Poor" },
+        { word: "ʌŋ sum", translation: "Power outage" },
+        { word: "ro gbaŋ", translation: "Provinces" },
+        { word: "yola / rʌ yola", translation: "Rich" },
+        { word: "kʌ sənt", translation: "Sand" },
+        { word: "ʌŋ kɔftha", translation: "Shoe" },
+        { word: "ro shɔp / ro səthor", translation: "Shop / Store" },
+        { word: "sɔnkɔ", translation: "Shout / Yell" },
+        { word: "yirʌ", translation: "Sit down" },
+        { word: "ʌ kɔnyɛ", translation: "Snacks" },
+        { word: "ɛ krep", translation: "Sneakers / Trainers" },
+        { word: "ʌŋ sɔf dərink", translation: "Soda / Pop / Soft drink" },
+        { word: "təmʌ / yokanɛ", translation: "Stand up" },
+        { word: "tey", translation: "Stop" },
+        { word: "ʌŋ trit", translation: "Street" },
+        { word: "ɔ thela", translation: "Tailor" },
+        { word: "kərʌ mi", translation: "Take me" },
+        { word: "ʌŋ pɔmp", translation: "Tap" },
+        { word: "ʌŋ taksi", translation: "Taxi / Cab" },
+        { word: "mʌmo", translation: "Thank you" },
+        { word: "ɔ key", translation: "Thief" },
+        { word: "thonɔŋ", translation: "Today" },
+        { word: "ninʌŋ", translation: "Tomorrow" },
+        { word: "ɔ tread", translation: "Trader" },
+        { word: "ʌ kənt", translation: "Tree" },
+        { word: "ɛ yankra", translation: "Trouser" },
+        { word: "ʌŋ but", translation: "Trunk / Boot" },
+        { word: "ɛ ashɔbi", translation: "Uniform for a special function" },
+        { word: "bansʌ", translation: "Upset" },
+        { word: "kɔth", translation: "Walk" },
+        { word: "ʌ mʌnt", translation: "Water" },
+        { word: "ko mʌŋ yɔ-a ?", translation: "What are you doing?" },
+        { word: "ko-a ? / ko rəka-a ?", translation: "What?" },
+        { word: "ŋes ʌmu-a ?", translation: "What’s your name?" },
+        { word: "ʌ lɔkɔ-a ?", translation: "When?" },
+        { word: "ʌŋ winda / kʌ fenk", translation: "Window" },
+        { word: "wunibom", translation: "Woman" }
     ]
 };
 
@@ -72,6 +182,8 @@ const languageCodes = {
 const africanEnglishLocales = ["en-SL", "en-GH", "en-NG", "en-LR", "en-GM", "en-ZA", "en-KE", "en-UG"];
 
 function renderLanguages() {
+    if (!searchInput || !languageSelect || !resultsContainer) return;
+
     const query = searchInput.value.trim().toLowerCase();
     const selectedLanguage = languageSelect.value;
     const entries = selectedLanguage === "all"
@@ -143,12 +255,35 @@ function playPronunciation(word, language) {
     window.speechSynthesis.speak(pronunciation);
 }
 
-pronunciationVoiceSelect.addEventListener("change", () => {
-    pronunciationStatus.textContent = pronunciationVoiceSelect.value === "african"
-        ? "African English is preferred when available on this device."
-        : "The device's default voice will be used.";
-});
+if (pronunciationVoiceSelect && pronunciationStatus) {
+    pronunciationVoiceSelect.addEventListener("change", () => {
+        pronunciationStatus.textContent = pronunciationVoiceSelect.value === "african"
+            ? "African English is preferred when available on this device."
+            : "The device's default voice will be used.";
+    });
+}
 
-searchInput.addEventListener("input", renderLanguages);
-languageSelect.addEventListener("change", renderLanguages);
+if (searchInput) searchInput.addEventListener("input", renderLanguages);
+if (languageSelect) languageSelect.addEventListener("change", renderLanguages);
 renderLanguages();
+
+const menuButton = document.querySelector(".menu-button");
+const mainNavigation = document.querySelector("#main-navigation");
+if (menuButton && mainNavigation) {
+    menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        mainNavigation.classList.toggle("open", !isOpen);
+    });
+}
+
+const newsletterForm = document.querySelector("#newsletter-form");
+const newsletterStatus = document.querySelector("#newsletter-status");
+if (newsletterForm && newsletterStatus) {
+    newsletterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const emailInput = document.querySelector("#newsletter-email");
+        newsletterStatus.textContent = `Thanks — updates will be sent to ${emailInput.value}.`;
+        newsletterForm.reset();
+    });
+}

@@ -1,34 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Sierra Leone Languages Project</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Discover Sierra Leonean languages through words, meanings, cultural context, and pronunciation examples.">
+	<title>Home | Sierra Leone Languages</title>
 	<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-	<header>
-		<h1>Preserving Sierra Leonean Languages</h1>
-		<nav aria-label="Main navigation">
-			<ul>
-				<li><a href="index.html">Home</a></li>
-				<li><a href="languages.html">Languages</a></li>
-				<li><a href="about.html">About</a></li>
-			</ul>
-		</nav>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="index.html" aria-label="Sierra Leone Languages home">
+				<img class="brand-mark" src="image/sierra-leone-flag.svg" alt="Flag of Sierra Leone">
+				<span>Preserving Sierra Leonean Languages</span>
+			</a>
+			<button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation">
+				<span class="menu-icon" aria-hidden="true"></span>
+				<span>Menu</span>
+			</button>
+			<nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+				<ul>
+					<li><a class="active" href="index.html" aria-current="page">Home</a></li>
+					<li><a href="languages.html">Languages</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</div>
 	</header>
 
-	<main>
+	<main id="main-content">
 		<section class="hero" aria-labelledby="hero-title">
 			<div class="hero-copy">
 				<p class="eyebrow">Explore Sierra Leonean languages</p>
 				<h2 id="hero-title">Learn the languages that connect a community</h2>
 				<p>Discover the languages spoken across Sierra Leone and begin exploring their words and cultural meaning.</p>
+				<div class="hero-actions">
+					<a class="button button-primary" href="#language-directory">Explore languages</a>
+					<a class="text-link" href="languages.html">View language profiles <span aria-hidden="true">→</span></a>
+				</div>
 			</div>
 			<figure class="hero-image">
 				<img src="image/image.png" alt="Project image showing the Sierra Leone language theme">
 			</figure>
 		</section>
 
-		<section class="language-search-section" aria-labelledby="search-title">
+		<section id="language-directory" class="language-search-section" aria-labelledby="search-title">
 			<div class="search-heading">
 				<p class="eyebrow">Explore the language directory</p>
 				<h2 id="search-title">Search a language</h2>
@@ -53,27 +70,42 @@
 				</div>
 				<p id="pronunciation-status" class="pronunciation-status" aria-live="polite">African English is preferred when available on this device.</p>
 			<div id="language-results" class="language-results" aria-live="polite"></div>
-			<p class="dictionary-note">The words shown are prototype samples. Confirm the final translations and pronunciation with approved sources before submitting.</p>
-		</section>
-	<script src="app.js"></script>
-
-		<section id="about">
-			<h2>About this Website</h2>
-			<p>This application is dedicated to celebrating, preserving, and providing learning resources for native languages spoken across Sierra Leone.</p>
+			<p class="dictionary-note">The words shown re prototype samples. Confirm the final translations and pronunciation with approved sources before submitting.</p>
 		</section>
 
-		<section id="languages">
-			<h2>Featured Languages</h2>
-			<ul>
-				<li><strong>Krio:</strong> The widely spoken English-based creole that serves as a common language throughout Sierra Leone, it's usually considered as our mother tongue.</li>
-				<li><strong>Limba:</strong> One of the oldest indigenous languages of Sierra Leone, primary to the northern region.</li>
-				<li><strong>Temne:</strong> A major language widely spoken across the Northern Province and the Western Area.</li>
-			</ul>
+		<section class="phrase-section" aria-labelledby="phrases-title">
+			<div><p class="eyebrow">Everyday communication</p><h2 id="phrases-title">Common phrases</h2><p>Short expressions to begin a conversation.</p></div>
+			<div class="phrase-grid">
+				<article><span>Hello</span><strong>Kushɛ / Adu</strong><small>Krio</small></article>
+				<article><span>Friend</span><strong>Padi</strong><small>Krio</small></article>
+				<article><span>Thank you</span><strong>Mala</strong><small>Limba</small></article>
+				<article><span>Hello</span><strong>Nanu</strong><small>Temne</small></article>
+			</div>
 		</section>
+
+		<section class="region-section" aria-labelledby="regions-title">
+			<div><p class="eyebrow">Across the country</p><h2 id="regions-title">A sense of place</h2><p>Language communities span Sierra Leone's provinces and districts. This broad overview does not define fixed boundaries.</p></div>
+			<div class="region-map" role="img" aria-label="Stylized regional map highlighting the North, West, East, and South"><span class="region north">North</span><span class="region west">West</span><span class="region east">East</span><span class="region south">South</span></div>
+		</section>
+
+		<section class="newsletter" aria-labelledby="newsletter-title">
+			<div><p class="eyebrow">Stay connected</p><h2 id="newsletter-title">Follow the language project</h2><p>Join a learning list for new words and project updates.</p></div>
+			<form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" placeholder="Email address" required><button type="submit">Join the list</button><p id="newsletter-status" aria-live="polite"></p></form>
+		</section>
+
+		<section class="sources-section" aria-labelledby="sources-title">
+			<p class="eyebrow">Sources and care</p><h2 id="sources-title">About the sample words</h2><p>These entries are introductory examples for a student project. Spellings and pronunciations should be reviewed with native speakers and published references before formal use.</p><a class="text-link" href="about.html">Learn about the project <span aria-hidden="true">→</span></a>
+		</section>
+	<script src="app.js?v=temne2"></script>
 	</main>
 
-	<footer>
-		<p>&copy; 2026 Semester Project</p>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<div><strong>Sierra Leone Languages</strong><p>A student project for learning, cultural appreciation, and language preservation.</p></div>
+			<nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="languages.html">Languages</a><a href="about.html">About</a></nav>
+			<a class="back-to-top" href="#main-content">Back to top ↑</a>
+		</div>
+		<p class="copyright">&copy; 2026 Sierra Leone Languages Project</p>
 	</footer>
 </body>
 </html>
