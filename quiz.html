@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Practice Krio, Limba, and Temne vocabulary with a short quiz.">
+	<title>Vocabulary Quiz | Sierra Leone Languages</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="index.html" aria-label="Sierra Leone Languages home">
+				<img class="brand-mark" src="image/sierra-leone-flag.svg" alt="Flag of Sierra Leone">
+				<span>Preserving Sierra Leonean Languages</span>
+			</a>
+			<button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation">
+				<span class="menu-icon" aria-hidden="true"></span>
+				<span>Menu</span>
+			</button>
+			<nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="languages.html">Languages</a></li>
+					<li><a class="active" href="quiz.html" aria-current="page">Quiz</a></li>
+					<li><a href="about.html">About</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main-content">
+		<section class="quiz-section" aria-labelledby="quiz-title">
+			<div class="quiz-heading">
+				<p class="eyebrow">Practice what you have explored</p>
+				<h1 id="quiz-title">Vocabulary quiz</h1>
+				<p>Choose the English meaning for each word.</p>
+			</div>
+			<div class="quiz-controls">
+				<label for="quiz-language">Choose a language</label>
+				<select id="quiz-language">
+					<option value="all">All featured languages</option>
+					<option value="Krio">Krio</option>
+					<option value="Limba">Limba</option>
+					<option value="Temne">Temne</option>
+				</select>
+				<button id="quiz-start" type="button">Start quiz</button>
+			</div>
+			<div id="quiz-content" class="quiz-content" aria-live="polite">Choose a language and start when you are ready.</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<div><strong>Sierra Leone Languages</strong><p>A student project for learning, cultural appreciation, and language preservation.</p></div>
+			<nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="languages.html">Languages</a><a href="quiz.html" aria-current="page">Quiz</a><a href="about.html">About</a></nav>
+			<a class="back-to-top" href="#main-content">Back to top ↑</a>
+		</div>
+		<p class="copyright">&copy; 2026 Sierra Leone Languages Project</p>
+	</footer>
+	<script src="app.js"></script>
+</body>
+</html>

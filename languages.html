@@ -11,6 +11,7 @@
 </head>
 <body>
 	<!-- Skip link for keyboard users -->
+	<a class="skip-link" href="#main-content">Skip to main content</a>
 	<header class="site-header">
 		<!-- Logo and navigation -->
 		<div class="header-inner">
@@ -23,6 +24,7 @@
 				<ul>
 					<li><a href="index.html">Home</a></li>
 					<li><a class="active" href="languages.html" aria-current="page">Languages</a></li>
+					<li><a href="quiz.html">Quiz</a></li>
 					<li><a href="about.html">About</a></li>
 				</ul>
 			</nav>
@@ -32,7 +34,7 @@
 		<!-- Profiles for the featured languages -->
 		<section class="language-overview" aria-labelledby="language-overview-title">
 			<p class="eyebrow">Language overview</p>
-			<h2 id="language-overview-title">Explore Sierra Leonean languages</h2>
+			<h1 id="language-overview-title">Explore Sierra Leonean languages</h1>
 			<p>This page introduces the featured languages and connects them to the searchable word examples on the homepage.</p>
 
 			<article class="language-profile">
@@ -57,12 +59,21 @@
 			</article>
 		</section>
 
+		<section class="language-context-section" aria-labelledby="language-context-title">
+			<p class="eyebrow">Further reading</p>
+			<h2 id="language-context-title">Language background</h2>
+			<p>Short article summaries provide additional context. Open each source to read more.</p>
+			<p id="language-api-status" class="language-api-status" aria-live="polite">Loading Wikipedia summaries...</p>
+			<div id="language-api-results" class="language-context-results"></div>
+			<p class="language-api-attribution">Summaries are retrieved from Wikipedia using the <a href="https://www.mediawiki.org/wiki/API:REST_API" target="_blank" rel="noopener noreferrer">Wikimedia REST API</a>. Wikipedia content may change; consult the linked articles for current details.</p>
+		</section>
+
 		<a class="button" href="index.html">Return to the language search</a>
 	</main>
 
 	<!-- Footer and shared JavaScript -->
 	<footer class="site-footer">
-		<div class="footer-inner"><div><strong>Sierra Leone Languages</strong><p>A student project for learning and cultural appreciation.</p></div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="languages.html">Languages</a><a href="about.html">About</a></nav><a class="back-to-top" href="#main-content">Back to top ↑</a></div>
+		<div class="footer-inner"><div><strong>Sierra Leone Languages</strong><p>A student project for learning and cultural appreciation.</p></div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="languages.html">Languages</a><a href="quiz.html">Quiz</a><a href="about.html">About</a></nav><a class="back-to-top" href="#main-content">Back to top ↑</a></div>
 		<p class="copyright">&copy; 2026 Sierra Leone Languages Project</p>
 	</footer>
 	<script src="app.js"></script>

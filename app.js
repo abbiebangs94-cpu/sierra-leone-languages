@@ -319,6 +319,213 @@ if (languageSelect) languageSelect.addEventListener("change", renderLanguages);
 // Show the starting message when the page loads.
 renderLanguages();
 
+// Set up a vocabulary quiz when its controls are present on the page.
+const quizLanguageSelect = document.querySelector("#quiz-language");
+const quizStartButton = document.querySelector("#quiz-start");
+const quizContent = document.querySelector("#quiz-content");
+let activeQuizQuestions = [];
+let activeQuizEntries = [];
+let currentQuizIndex = 0;
+let quizScore = 0;
+let questionAnswered = false;
+
+function shuffleQuizItems(items) {
+    const shuffledItems = [...items];
+    for (let itemIndex = shuffledItems.length - 1; itemIndex > 0; itemIndex -= 1) {
+        const swapIndex = Math.floor(Math.random() * (itemIndex + 1));
+        [shuffledItems[itemIndex], shuffledItems[swapIndex]] = [shuffledItems[swapIndex], shuffledItems[itemIndex]];
+    }
+    return shuffledItems;
+}
+
+function startVocabularyQuiz() {
+    const selectedLanguage = quizLanguageSelect.value;
+    const entries = selectedLanguage === "all"
+        ? Object.entries(languageData).flatMap(([language, values]) =>
+            values.map((entry) => ({ ...entry, language }))
+        )
+        : languageData[selectedLanguage].map((entry) =>
+            ({ ...entry, language: selectedLanguage })
+        );
+
+    const availableMeanings = [...new Set(entries.map((entry) => entry.translation))];
+    if (availableMeanings.length < 2) {
+        quizContent.textContent = "There are not enough sample meanings for this quiz yet.";
+        return;
+    }
+
+    activeQuizEntries = entries;
+    activeQuizQuestions = shuffleQuizItems(entries).slice(0, 5);
+    currentQuizIndex = 0;
+    quizScore = 0;
+    questionAnswered = false;
+    quizLanguageSelect.disabled = true;
+    quizStartButton.hidden = true;
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const entry = activeQuizQuestions[currentQuizIndex];
+    const otherMeanings = [...new Set(
+        activeQuizEntries
+            .filter((candidate) => candidate.translation !== entry.translation)
+            .map((candidate) => candidate.translation)
+    )];
+    const choices = shuffleQuizItems([
+        entry.translation,
+        ...shuffleQuizItems(otherMeanings).slice(0, 3)
+    ]);
+
+    quizContent.replaceChildren();
+
+    const progress = document.createElement("p");
+    progress.className = "quiz-progress";
+    progress.textContent = `Question ${currentQuizIndex + 1} of ${activeQuizQuestions.length} | Score ${quizScore}`;
+
+    const prompt = document.createElement("p");
+    prompt.className = "quiz-prompt";
+    prompt.textContent = `What does "${entry.word}" mean?`;
+
+    const language = document.createElement("p");
+    language.className = "quiz-language";
+    language.textContent = entry.language;
+
+    const choicesContainer = document.createElement("div");
+    choicesContainer.className = "quiz-choices";
+    choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.className = "quiz-choice";
+        button.type = "button";
+        button.textContent = choice;
+        button.addEventListener("click", () => answerQuizQuestion(button, choice, entry.translation));
+        choicesContainer.append(button);
+    });
+
+    const feedback = document.createElement("p");
+    feedback.className = "quiz-feedback";
+
+    quizContent.append(progress, prompt, language, choicesContainer, feedback);
+}
+
+function answerQuizQuestion(selectedButton, selectedMeaning, correctMeaning) {
+    if (questionAnswered) return;
+    questionAnswered = true;
+
+    const choiceButtons = quizContent.querySelectorAll(".quiz-choice");
+    choiceButtons.forEach((button) => {
+        button.disabled = true;
+        if (button.textContent === correctMeaning) button.classList.add("is-correct");
+    });
+
+    const feedback = quizContent.querySelector(".quiz-feedback");
+    if (selectedMeaning === correctMeaning) {
+        quizScore += 1;
+        feedback.textContent = "Correct!";
+    } else {
+        selectedButton.classList.add("is-incorrect");
+        feedback.textContent = `Not quite. The answer is: ${correctMeaning}.`;
+    }
+
+    const nextButton = document.createElement("button");
+    nextButton.className = "quiz-next";
+    nextButton.type = "button";
+    nextButton.textContent = currentQuizIndex === activeQuizQuestions.length - 1 ? "See score" : "Next question";
+    nextButton.addEventListener("click", advanceVocabularyQuiz);
+    quizContent.append(nextButton);
+}
+
+function advanceVocabularyQuiz() {
+    currentQuizIndex += 1;
+    if (currentQuizIndex < activeQuizQuestions.length) {
+        questionAnswered = false;
+        renderQuizQuestion();
+        return;
+    }
+
+    quizContent.replaceChildren();
+    const result = document.createElement("p");
+    result.className = "quiz-result";
+    result.textContent = `You scored ${quizScore} out of ${activeQuizQuestions.length}.`;
+    quizContent.append(result);
+    quizLanguageSelect.disabled = false;
+    quizStartButton.textContent = "Play again";
+    quizStartButton.hidden = false;
+}
+
+if (quizLanguageSelect && quizStartButton && quizContent) {
+    quizStartButton.addEventListener("click", startVocabularyQuiz);
+}
+
+const languageApiResults = document.querySelector("#language-api-results");
+const languageApiStatus = document.querySelector("#language-api-status");
+const wikipediaLanguagePages = [
+    { name: "Krio", title: "Krio_language" },
+    { name: "Limba", title: "Limba_language" },
+    { name: "Temne", title: "Temne_language" }
+];
+
+function loadLanguageSummaries() {
+    if (!languageApiResults || !languageApiStatus) return;
+
+    const summaryCards = wikipediaLanguagePages.map((language) => {
+        const article = document.createElement("article");
+        article.className = "language-context-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = language.name;
+
+        const description = document.createElement("p");
+        description.className = "language-context-description";
+        description.hidden = true;
+
+        const excerpt = document.createElement("p");
+        excerpt.className = "language-context-excerpt";
+        excerpt.textContent = "Loading summary...";
+
+        const source = document.createElement("a");
+        source.href = `https://en.wikipedia.org/wiki/${language.title}`;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "Read Wikipedia article";
+
+        article.append(heading, description, excerpt, source);
+        languageApiResults.append(article);
+        return { language, description, excerpt };
+    });
+
+    const summaryRequests = summaryCards.map(({ language, description, excerpt }) => {
+        const endpoint = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(language.title)}`;
+        return fetch(endpoint, { headers: { Accept: "application/json" } })
+            .then((response) => {
+                if (!response.ok) throw new Error(`Wikipedia returned ${response.status}.`);
+                return response.json();
+            })
+            .then((summary) => {
+                if (!summary.extract) throw new Error("Wikipedia returned no article summary.");
+
+                if (summary.description) {
+                    description.textContent = summary.description;
+                    description.hidden = false;
+                }
+                excerpt.textContent = summary.extract;
+                return true;
+            })
+            .catch(() => {
+                excerpt.textContent = "The summary could not be loaded. Use the article link to read it on Wikipedia.";
+                return false;
+            });
+    });
+
+    Promise.all(summaryRequests).then((outcomes) => {
+        const loadedCount = outcomes.filter(Boolean).length;
+        languageApiStatus.textContent = loadedCount === wikipediaLanguagePages.length
+            ? `Loaded ${loadedCount} Wikipedia summaries.`
+            : `Loaded ${loadedCount} of ${wikipediaLanguagePages.length} summaries. Some may be unavailable right now.`;
+    });
+}
+
+loadLanguageSummaries();
+
 // Find the mobile menu button and navigation.
 const menuButton = document.querySelector(".menu-button");
 const mainNavigation = document.querySelector("#main-navigation");
@@ -342,7 +549,7 @@ if (newsletterForm && newsletterStatus) {
         event.preventDefault();
 
         const emailInput = document.querySelector("#newsletter-email");
-        newsletterStatus.textContent = `Thanks — updates will be sent to ${emailInput.value}.`;
+        newsletterStatus.textContent = `Demo complete. Your email address was not saved or sent.`;
         newsletterForm.reset();
     });
 }
